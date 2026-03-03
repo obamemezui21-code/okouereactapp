@@ -1,0 +1,2287 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Okoue | Women Fashion Store</title>
+  <meta name="description" content="Doctor Okoue concept store: women fashion curated with precision, comfort, and confidence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #fcf8f7;
+  --surface: #ffffff;
+  --surface-soft: #f8f0ef;
+  --text: #231f22;
+  --muted: #6d6268;
+  --primary: #c2476f;
+  --primary-strong: #a3365b;
+  --line: #ecdde3;
+  --shadow: 0 14px 36px rgba(96, 41, 63, 0.12);
+}
+
+[data-theme="charcoal"] {
+  --bg: #121417;
+  --surface: #1c1f25;
+  --surface-soft: #21252d;
+  --text: #f4f4f5;
+  --muted: #b6b8be;
+  --primary: #f26f95;
+  --primary-strong: #e04f7d;
+  --line: #2f333d;
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme="linen"] {
+  --bg: #f8f5ef;
+  --surface: #fffdfa;
+  --surface-soft: #f3eee4;
+  --text: #2f2a24;
+  --muted: #73675a;
+  --primary: #b35f3f;
+  --primary-strong: #8f4a30;
+  --line: #e4dbcf;
+  --shadow: 0 14px 30px rgba(91, 63, 36, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 10% -15%, var(--surface-soft), transparent 45%), var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 0;
+}
+
+.brand {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.menu {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 0.96rem;
+  color: var(--muted);
+}
+
+.menu a {
+  position: relative;
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.menu a:hover::after {
+  transform: scaleX(1);
+}
+
+.menu a.active-route::after {
+  transform: scaleX(1);
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+select,
+button,
+.btn {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  padding: 0.56rem 0.95rem;
+  font-size: 0.92rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+button,
+.btn {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cart-pill {
+  background: var(--primary);
+  color: #fff;
+  border-color: transparent;
+  animation: pulseGlow 2.8s ease-in-out infinite;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(1.2rem, 4vw, 2.8rem);
+  align-items: center;
+  padding: 2.1rem 0 1.2rem;
+}
+
+.hero-copy,
+.hero-media {
+  will-change: transform;
+  transition: transform 0.12s linear;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.18;
+}
+
+.hero h1 {
+  margin-top: 0.55rem;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  max-width: 14ch;
+}
+
+.hero-text {
+  margin-top: 0.85rem;
+  max-width: 50ch;
+  color: var(--muted);
+}
+
+.hero-cta {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 145px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: transparent;
+}
+
+.btn-primary:hover {
+  background: var(--primary-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.btn:hover,
+.buy:hover,
+.social-btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero-media img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 1.2rem;
+  box-shadow: var(--shadow);
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin: 1.1rem auto 0.4rem;
+}
+
+.highlights article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+}
+
+.highlights h3 {
+  font-size: 1.04rem;
+}
+
+.highlights p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.concept {
+  padding: 1rem 0 0.8rem;
+}
+
+.concept-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+
+.concept-grid article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.concept-grid h3 {
+  font-size: 1.04rem;
+}
+
+.concept-grid p {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.collections {
+  padding: 2.2rem 0;
+}
+
+.services-band {
+  padding: 0.4rem 0 1.6rem;
+}
+
+.services-grid {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+}
+
+.services-grid article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.95rem;
+}
+
+.services-grid h3 {
+  font-size: 1rem;
+}
+
+.services-grid p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.editorial {
+  padding: 0.7rem 0 1.4rem;
+}
+
+.editorial-wrap {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 1rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  padding: 0.9rem;
+}
+
+.editorial-wrap img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 0.95rem;
+}
+
+.editorial-copy p {
+  margin-top: 0.65rem;
+  color: var(--muted);
+}
+
+.editorial-copy .btn {
+  margin-top: 0.9rem;
+}
+
+.testimonials {
+  padding: 0.7rem 0 1.6rem;
+}
+
+.testimonials-grid {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.testimonials-grid article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.testimonials-grid blockquote {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.testimonials-grid cite {
+  margin-top: 0.55rem;
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.faq {
+  padding: 0.6rem 0 1.8rem;
+}
+
+.faq-list {
+  margin-top: 0.85rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.faq-list details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.faq-list summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.faq-list p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.section-head h2 {
+  margin-top: 0.5rem;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+}
+
+.category-filter {
+  margin-top: 0.9rem;
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.category-chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.38rem 0.75rem;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.category-chip:hover {
+  transform: translateY(-1px);
+}
+
+.category-chip.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: transparent;
+}
+
+.products {
+  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 250px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(20, 15, 18, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -130%;
+  width: 70%;
+  height: 180%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: rotate(14deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.card:hover::before {
+  left: 145%;
+}
+
+.product-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .product-image {
+  transform: scale(1.07);
+}
+
+.product-body {
+  padding: 0.9rem;
+}
+
+.product-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.product-head h3 {
+  font-size: 1.06rem;
+}
+
+.category {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.price {
+  margin-top: 0.65rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.buy {
+  margin-top: 0.7rem;
+  background: var(--primary);
+  color: #fff;
+  border-color: transparent;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.product-actions {
+  margin-top: 0.7rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.pay-now {
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.buy.pop {
+  animation: buttonPop 0.24s ease;
+}
+
+.lookbook {
+  padding: 0.6rem 0 2.4rem;
+}
+
+.lookbook-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.lookbook-grid img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  transition: transform 0.28s ease;
+}
+
+.lookbook-grid img:hover {
+  transform: scale(1.02);
+}
+
+.social-strip {
+  margin: 0.3rem 0 2rem;
+}
+
+.social-wrap {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 14%, var(--surface)), var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.social-wrap p {
+  font-weight: 700;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.social-btn:hover {
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+}
+
+.social-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.social-left {
+  position: fixed;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  z-index: 45;
+}
+
+.left-social-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, var(--primary), var(--primary-strong));
+  box-shadow: var(--shadow);
+  border: 1px solid color-mix(in srgb, var(--surface) 45%, transparent);
+  transition: transform 0.2s ease;
+}
+
+.left-social-btn:hover {
+  transform: translateX(2px) scale(1.04);
+}
+
+.left-social-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.map-section {
+  padding: 0.2rem 0 2.3rem;
+}
+
+.map-card {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+
+.map-card iframe {
+  width: 100%;
+  height: 360px;
+  border: 0;
+}
+
+.chat-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(145deg, var(--primary), var(--primary-strong));
+  color: #fff;
+  box-shadow: var(--shadow);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease;
+  animation: bob 2.2s ease-in-out infinite;
+}
+
+.chat-float:hover {
+  transform: scale(1.06);
+}
+
+.chat-float svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.chat-float img {
+  width: 24px;
+  height: 24px;
+}
+
+.chat-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 4.9rem;
+  max-width: 245px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  box-shadow: var(--shadow);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 39;
+}
+
+.chat-panel.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.product-modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  z-index: 60;
+}
+
+.product-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 12, 16, 0.6);
+}
+
+.modal-card {
+  position: relative;
+  width: min(980px, 92vw);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.22s ease;
+  z-index: 1;
+}
+
+.product-modal.open .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  padding: 0;
+}
+
+.modal-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.modal-layout img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 0.8rem;
+  border: 1px solid var(--line);
+}
+
+.modal-info h3 {
+  margin-top: 0.4rem;
+  font-size: 1.8rem;
+}
+
+.modal-price {
+  margin-top: 0.55rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.modal-meta {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+#modalDescription {
+  margin-top: 0.7rem;
+  color: var(--muted);
+}
+
+#modalAddToCart {
+  margin-top: 0.9rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.card.reveal {
+  transition-delay: calc(var(--stagger, 0) * 70ms);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--primary) 0%, transparent);
+  }
+}
+
+@keyframes buttonPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.93); }
+  100% { transform: scale(1); }
+}
+
+@keyframes cartBounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.11); }
+  70% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+.cart-pill.cart-bounce {
+  animation: cartBounce 0.36s ease, pulseGlow 2.8s ease-in-out infinite;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.1rem 0 1.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.auth-section,
+.dashboard-section {
+  padding: 1rem 0 2.2rem;
+}
+
+.auth-card,
+.dashboard-panel {
+  margin-top: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.auth-form {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.55rem;
+  max-width: 520px;
+}
+
+.auth-form input {
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  padding: 0.62rem 0.75rem;
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.auth-form textarea {
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  padding: 0.62rem 0.75rem;
+  background: var(--surface-soft);
+  color: var(--text);
+  resize: vertical;
+}
+
+.auth-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.auth-msg {
+  min-height: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.auth-msg.error {
+  color: #b4233f;
+}
+
+.auth-msg.success {
+  color: #177245;
+}
+
+.dashboard-actions {
+  margin-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(170px, 1fr));
+  gap: 0.85rem;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.9rem;
+}
+
+.stat-card p {
+  margin-top: 0.4rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.dashboard-list {
+  margin-top: 0.55rem;
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.28rem;
+}
+
+.dashboard-form {
+  max-width: none;
+}
+
+.dashboard-form-actions {
+  margin-top: 0.45rem;
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-top-actions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-products {
+  margin-top: 0.8rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.dashboard-product-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.8rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  border-radius: 0.75rem;
+  padding: 0.72rem 0.78rem;
+}
+
+.dashboard-product-main h4 {
+  font-size: 0.95rem;
+}
+
+.dashboard-product-main p {
+  margin-top: 0.18rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dashboard-product-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.danger-btn {
+  background: #b4233f;
+  color: #fff;
+  border-color: transparent;
+}
+
+.danger-btn:hover {
+  background: #931f35;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 920px) {
+  .menu {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media img {
+    height: 390px;
+  }
+
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .concept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lookbook-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .editorial-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .social-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-product-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+  }
+
+  .lookbook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lookbook-grid img {
+    height: 320px;
+  }
+
+  .map-card iframe {
+    height: 300px;
+  }
+
+  .modal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-layout img {
+    height: 360px;
+  }
+
+  .social-left {
+    left: 0.45rem;
+  }
+
+  .left-social-btn {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+  </style>
+</head>
+<body data-theme="rose">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#/home">DOCTOR OKOUE</a>
+      <nav class="menu" aria-label="Main menu">
+        <a href="#/home" data-route="home">Home</a>
+        <a href="#/shop" data-route="shop">Shop</a>
+        <a href="#/lookbook" data-route="lookbook">Lookbook</a>
+        <a href="#/contact" data-route="contact">Contact</a>
+        <a href="#/register" data-route="register" class="guest-only">Register</a>
+        <a href="#/login" data-route="login" class="guest-only">Login</a>
+        <a href="account.php" class="auth-only">Account</a>
+      </nav>
+      <div class="actions">
+        <label for="theme" class="visually-hidden">Choose theme</label>
+        <select id="theme" aria-label="Choose theme">
+          <option value="rose">Rose</option>
+          <option value="charcoal">Charcoal</option>
+          <option value="linen">Linen</option>
+        </select>
+        <button class="cart-pill" id="cartBtn" type="button">Cart (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="view active" data-view="home">
+      <section class="hero container reveal">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Doctor Okoue Concept</p>
+          <h1>Fashion prescribed for confidence, comfort, and elegance.</h1>
+          <p class="hero-text">Inspired by the Doctor Okoue vision: diagnose your style needs, then deliver curated looks that fit your daily life and personality.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#/shop">Shop Collection</a>
+            <a class="btn btn-ghost" href="#/lookbook">View Lookbook</a>
+          </div>
+        </div>
+        <div class="hero-media reveal">
+          <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80" alt="Clothing collection on rack" loading="eager" />
+        </div>
+      </section>
+
+      <section class="highlights container reveal">
+        <article>
+          <h3>Free shipping</h3>
+          <p>On orders over $80</p>
+        </article>
+        <article>
+          <h3>Easy returns</h3>
+          <p>Within 14 days</p>
+        </article>
+        <article>
+          <h3>Secure checkout</h3>
+          <p>Safe online payments</p>
+        </article>
+      </section>
+
+      <section class="concept container reveal">
+        <div class="section-head">
+          <p class="eyebrow">The Concept</p>
+          <h2>What "Doctor Okoue" means</h2>
+        </div>
+        <div class="concept-grid">
+          <article>
+            <h3>Style Diagnosis</h3>
+            <p>We identify your wardrobe goals and recommend silhouettes that match your routine and taste.</p>
+          </article>
+          <article>
+            <h3>Look Prescription</h3>
+            <p>Each collection is built like a capsule plan: versatile pieces that combine easily and look polished.</p>
+          </article>
+          <article>
+            <h3>Confidence Care</h3>
+            <p>From fit to fabric, every item is selected to make women feel comfortable, modern, and empowered.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="container collections reveal" id="home-shop">
+        <div class="section-head">
+          <p class="eyebrow">Best Sellers</p>
+          <h2>Popular pieces</h2>
+        </div>
+        <div class="category-filter" id="categoryFilter" aria-label="Product categories"></div>
+        <div class="products" id="products"></div>
+      </section>
+
+      <section class="services-band container reveal">
+        <div class="section-head">
+          <p class="eyebrow">Experience</p>
+          <h2>Services designed for your style</h2>
+        </div>
+        <div class="services-grid">
+          <article>
+            <h3>Style Consultation</h3>
+            <p>Get tailored outfit suggestions based on your body shape, events, and personal taste.</p>
+          </article>
+          <article>
+            <h3>Alteration Follow-up</h3>
+            <p>We guide adjustments so every selected piece fits cleanly and feels comfortable all day.</p>
+          </article>
+          <article>
+            <h3>Gift Curation</h3>
+            <p>Need a premium gift set? We curate pieces, accessories, and care products by profile.</p>
+          </article>
+          <article>
+            <h3>Priority Delivery</h3>
+            <p>Fast preparation and dispatch for urgent occasions, ceremonies, and last-minute events.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="editorial container reveal">
+        <div class="editorial-wrap">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=80" alt="Woman trying modern elegant outfit" loading="lazy" />
+          <div class="editorial-copy">
+            <p class="eyebrow">Style Note</p>
+            <h2>Build looks that work from morning to evening</h2>
+            <p>Start with one strong centerpiece, then layer practical pieces for movement and comfort. Doctor Okoue picks are selected to mix across occasions without losing elegance.</p>
+            <a class="btn btn-primary" href="#/lookbook">Explore styling ideas</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="testimonials container reveal">
+        <div class="section-head">
+          <p class="eyebrow">Client Voices</p>
+          <h2>What our clients say</h2>
+        </div>
+        <div class="testimonials-grid">
+          <article>
+            <blockquote>"I came for one dress and left with a complete event look. The fitting advice was excellent."</blockquote>
+            <cite>Amanda K.</cite>
+          </article>
+          <article>
+            <blockquote>"The quality is consistent and the categories make shopping easy. I always find pieces that match."</blockquote>
+            <cite>Prisca M.</cite>
+          </article>
+          <article>
+            <blockquote>"Fast delivery, clean packaging, and the colors were exactly as shown. Very reliable boutique."</blockquote>
+            <cite>Sophia N.</cite>
+          </article>
+        </div>
+      </section>
+
+      <section class="faq container reveal">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Can I exchange a product if size does not fit?</summary>
+            <p>Yes. Exchanges are accepted within 14 days for unworn items with original condition and proof of purchase.</p>
+          </details>
+          <details>
+            <summary>Do you provide custom recommendations before purchase?</summary>
+            <p>Yes. You can request guidance through our contact section and receive category and fit recommendations.</p>
+          </details>
+          <details>
+            <summary>Are all products shown online available in store?</summary>
+            <p>Most are available both online and in boutique. For limited collections, availability may change quickly.</p>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" data-view="lookbook">
+      <section class="lookbook reveal">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Inspiration</p>
+            <h2>Style lookbook</h2>
+          </div>
+          <div class="lookbook-grid">
+            <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=80" alt="Real dresses on hangers" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=80" alt="Real clothing in fashion store" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80" alt="Folded clothes and outfit pieces" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <section class="social-strip reveal">
+        <div class="container social-wrap">
+          <p>Follow Doctor Okoue</p>
+          <div class="social-buttons">
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <img class="social-icon" src="https://cdn.simpleicons.org/instagram" alt="" />
+              <span>Instagram</span>
+            </a>
+            <a href="#" class="social-btn" aria-label="Pinterest">
+              <img class="social-icon" src="https://cdn.simpleicons.org/pinterest" alt="" />
+              <span>Pinterest</span>
+            </a>
+            <a href="#" class="social-btn" aria-label="TikTok">
+              <img class="social-icon" src="https://cdn.simpleicons.org/tiktok" alt="" />
+              <span>TikTok</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" data-view="contact">
+      <section class="map-section reveal">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Visit Us</p>
+            <h2>Our boutique location</h2>
+          </div>
+          <div class="map-card">
+            <iframe
+              title="Doctor Okoue store location map"
+              src="https://www.google.com/maps?q=Paris%20France&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" data-view="register">
+      <section class="auth-section reveal">
+        <div class="container">
+          <article class="auth-card">
+            <div class="section-head">
+              <p class="eyebrow">Create Account</p>
+              <h2>Register</h2>
+            </div>
+            <form id="registerForm" class="auth-form" novalidate>
+              <label for="registerName">Full name</label>
+              <input id="registerName" name="name" type="text" required />
+
+              <label for="registerEmail">Email</label>
+              <input id="registerEmail" name="email" type="email" required />
+
+              <label for="registerPassword">Password</label>
+              <input id="registerPassword" name="password" type="password" minlength="4" required />
+
+              <button class="btn btn-primary" type="submit">Create account</button>
+              <p class="auth-msg" id="registerMessage" aria-live="polite"></p>
+            </form>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" data-view="login">
+      <section class="auth-section reveal">
+        <div class="container">
+          <article class="auth-card">
+            <div class="section-head">
+              <p class="eyebrow">Welcome Back</p>
+              <h2>Login</h2>
+            </div>
+            <form id="loginForm" class="auth-form" novalidate>
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" name="email" type="email" required />
+
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" name="password" type="password" required />
+
+              <button class="btn btn-primary" type="submit">Sign in</button>
+              <p class="auth-msg" id="loginMessage" aria-live="polite"></p>
+            </form>
+          </article>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>2026 Doctor Okoue. All rights reserved.</p>
+      <p>Frontend demo only: HTML, CSS, JavaScript</p>
+    </div>
+  </footer>
+
+  <aside class="social-left" aria-label="Social media quick links">
+    <a href="#" class="left-social-btn" aria-label="Instagram">
+      <img class="left-social-icon" src="https://cdn.simpleicons.org/instagram/ffffff" alt="" />
+    </a>
+    <a href="#" class="left-social-btn" aria-label="Pinterest">
+      <img class="left-social-icon" src="https://cdn.simpleicons.org/pinterest/ffffff" alt="" />
+    </a>
+    <a href="#" class="left-social-btn" aria-label="TikTok">
+      <img class="left-social-icon" src="https://cdn.simpleicons.org/tiktok/ffffff" alt="" />
+    </a>
+  </aside>
+
+  <div class="chat-panel" id="chatPanel" aria-live="polite">
+    Need a style consultation? Message Doctor Okoue on Instagram.
+  </div>
+  <button class="chat-float" id="chatFloat" type="button" aria-label="Open chat support">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h9A3.5 3.5 0 0 1 20 5.5v6A3.5 3.5 0 0 1 16.5 15H10l-4.5 4v-4.2A3.5 3.5 0 0 1 4 11.5z"></path>
+    </svg>
+  </button>
+
+  <div class="product-modal" id="productModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close product details">x</button>
+      <div class="modal-layout">
+        <img id="modalImage" src="" alt="Selected product image" />
+        <div class="modal-info">
+          <p class="eyebrow" id="modalCategory"></p>
+          <h3 id="modalTitle"></h3>
+          <p class="modal-price" id="modalPrice"></p>
+          <p class="modal-meta"><strong>Sizes:</strong> <span id="modalSizes"></span></p>
+          <p class="modal-meta"><strong>Colors:</strong> <span id="modalColors"></span></p>
+          <p class="modal-meta"><strong>Minimum Order:</strong> 1 piece</p>
+          <p id="modalDescription"></p>
+          <button class="btn btn-primary" id="modalAddToCart" type="button">Add to Cart</button>
+          <button class="btn btn-ghost" id="modalPayNow" type="button">Pay now</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+const DEFAULT_PRODUCTS = [
+  {
+    name: "Satin Slip Dress",
+    category: "Robes de mariee et robes de soiree",
+    price: 72,
+    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80",
+    sizes: ["XS", "S", "M", "L"],
+    colors: ["Rose", "Champagne"],
+    description: "Light satin dress with fluid movement, designed for events and elegant dinners."
+  },
+  {
+    name: "Tailored Blazer",
+    category: "Chaussures et sacs a main pour femme",
+    price: 89,
+    image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=80",
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Black", "Cream"],
+    description: "Structured blazer with clean lines for professional outfits and smart layering."
+  },
+  {
+    name: "Pleated Midi Skirt",
+    category: "Robes de mariee et robes de soiree",
+    price: 54,
+    image: "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=900&q=80",
+    sizes: ["XS", "S", "M", "L"],
+    colors: ["Mocha", "Ivory"],
+    description: "Soft pleated skirt with a flattering waistline, easy to pair with shirts and tops."
+  },
+  {
+    name: "Soft Knit Cardigan",
+    category: "Soins de beaute",
+    price: 48,
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+    sizes: ["S", "M", "L"],
+    colors: ["Beige", "Dusty Pink"],
+    description: "Warm knit cardigan with a soft touch, ideal for cooler mornings and evenings."
+  },
+  {
+    name: "High-Waist Trousers",
+    category: "Cremes",
+    price: 61,
+    image: "https://images.unsplash.com/photo-1475180098004-ca77a66827be?auto=format&fit=crop&w=900&q=80",
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Sand", "Navy"],
+    description: "High-rise trousers with modern cut for a sharp silhouette from office to dinner."
+  },
+  {
+    name: "Classic Trench Coat",
+    category: "Savons",
+    price: 115,
+    image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=80",
+    sizes: ["M", "L", "XL"],
+    colors: ["Camel", "Stone"],
+    description: "Timeless trench with premium finishing for an elevated all-season wardrobe staple."
+  },
+  {
+    name: "Perruque Lace Premium",
+    category: "Tissages et perruques",
+    price: 58,
+    image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80",
+    sizes: ["12\"", "14\"", "16\""],
+    colors: ["Noir naturel", "Brun fonce"],
+    description: "Perruque lace naturelle avec finition soignee, ideale pour un style elegant au quotidien."
+  },
+  {
+    name: "Tissage Body Wave Luxe",
+    category: "Tissages et perruques",
+    price: 64,
+    image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80",
+    sizes: ["14\"", "18\"", "22\""],
+    colors: ["Noir naturel", "Chocolat"],
+    description: "Tissage body wave souple et volumineux, parfait pour une coiffure durable et elegante."
+  },
+  {
+    name: "Wrap Midi Dress",
+    category: "Robes de mariee et robes de soiree",
+    price: 79,
+    image: "https://images.unsplash.com/photo-1495385794356-15371f348c31?auto=format&fit=crop&w=900&q=80",
+    sizes: ["XS", "S", "M", "L"],
+    colors: ["Burgundy", "Emerald"],
+    description: "Feminine wrap dress with flattering lines, perfect for events and modern daywear."
+  }
+];
+
+const PRODUCTS_STORAGE_KEY = "okoue-products";
+
+function loadProducts() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(PRODUCTS_STORAGE_KEY) || "null");
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    }
+    return parsed;
+  } catch (_) {
+    return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  }
+}
+
+let products = loadProducts();
+
+function normalizeProduct(rawProduct) {
+  const parseList = (value) =>
+    String(value || "")
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+
+  const sizes = Array.isArray(rawProduct.sizes) ? rawProduct.sizes : parseList(rawProduct.sizes);
+  const colors = Array.isArray(rawProduct.colors) ? rawProduct.colors : parseList(rawProduct.colors);
+
+  return {
+    id: rawProduct.id ?? null,
+    name: String(rawProduct.name || "").trim(),
+    category: String(rawProduct.category || "").trim(),
+    price: Number(rawProduct.price) || 0,
+    image: String(rawProduct.image || rawProduct.image_url || "").trim(),
+    sizes: sizes.length ? sizes : ["Unique"],
+    colors: colors.length ? colors : ["Standard"],
+    description: String(rawProduct.description || "").trim()
+  };
+}
+
+async function syncProductsFromServer() {
+  try {
+    const response = await fetch("products_api.php", { cache: "no-store" });
+    if (!response.ok) return;
+    const payload = await response.json();
+    if (!payload || !Array.isArray(payload.products)) return;
+
+    products = payload.products.map(normalizeProduct);
+    saveProducts();
+    refreshProductUI();
+  } catch (_) {
+    // Keep local fallback products when server is unavailable.
+  }
+}
+
+const productsContainer = document.getElementById("products");
+const categoryFilter = document.getElementById("categoryFilter");
+const cartBtn = document.getElementById("cartBtn");
+const themeSelect = document.getElementById("theme");
+const chatFloat = document.getElementById("chatFloat");
+const chatPanel = document.getElementById("chatPanel");
+const productModal = document.getElementById("productModal");
+const modalBackdrop = document.getElementById("modalBackdrop");
+const modalClose = document.getElementById("modalClose");
+const modalImage = document.getElementById("modalImage");
+const modalCategory = document.getElementById("modalCategory");
+const modalTitle = document.getElementById("modalTitle");
+const modalPrice = document.getElementById("modalPrice");
+const modalSizes = document.getElementById("modalSizes");
+const modalColors = document.getElementById("modalColors");
+const modalDescription = document.getElementById("modalDescription");
+const modalAddToCart = document.getElementById("modalAddToCart");
+const modalPayNow = document.getElementById("modalPayNow");
+const routeLinks = document.querySelectorAll("[data-route]");
+const views = document.querySelectorAll(".view");
+const heroSection = document.querySelector('[data-view="home"] .hero');
+const heroCopy = document.querySelector('[data-view="home"] .hero-copy');
+const heroMedia = document.querySelector('[data-view="home"] .hero-media');
+const guestOnlyLinks = document.querySelectorAll(".guest-only");
+const authOnlyLinks = document.querySelectorAll(".auth-only");
+const registerForm = document.getElementById("registerForm");
+const loginForm = document.getElementById("loginForm");
+const registerMessage = document.getElementById("registerMessage");
+const loginMessage = document.getElementById("loginMessage");
+const logoutBtn = document.getElementById("logoutBtn");
+const dashboardWelcome = document.getElementById("dashboardWelcome");
+const dashboardEmail = document.getElementById("dashboardEmail");
+const dashboardProductsCount = document.getElementById("dashboardProductsCount");
+const dashboardCategoriesCount = document.getElementById("dashboardCategoriesCount");
+const dashboardCategoriesList = document.getElementById("dashboardCategoriesList");
+const productForm = document.getElementById("productForm");
+const productEditIndex = document.getElementById("productEditIndex");
+const productSubmitBtn = document.getElementById("productSubmitBtn");
+const productCancelBtn = document.getElementById("productCancelBtn");
+const dashboardProductMessage = document.getElementById("dashboardProductMessage");
+const dashboardProductsTable = document.getElementById("dashboardProductsTable");
+
+let cartCount = 0;
+let parallaxFrame = null;
+let activeCategory = "Toutes";
+const USERS_STORAGE_KEY = "okoue-users";
+const SESSION_STORAGE_KEY = "okoue-session";
+const DEFAULT_PRODUCT_IMAGE = "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80";
+
+function redirectToPayment(product) {
+  if (!product) return;
+  if (!requireAuthForPurchase()) return;
+
+  const params = new URLSearchParams();
+  if (product.id !== undefined && product.id !== null && String(product.id).trim() !== "") {
+    params.set("product_id", String(product.id));
+  }
+  params.set("name", product.name || "");
+  params.set("price", String(product.price || 0));
+  window.location.href = `payment.php?${params.toString()}`;
+}
+
+function getCategories() {
+  const rawCategories = products
+    .map((item) => String(item.category || "").trim())
+    .filter((category) => category !== "");
+  return ["Toutes", ...new Set(rawCategories)];
+}
+
+function saveProducts() {
+  localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
+}
+
+function renderCategoryFilter() {
+  const categories = getCategories();
+  categoryFilter.innerHTML = categories
+    .map(
+      (category) => `
+      <button class="category-chip ${category === activeCategory ? "active" : ""}" data-category="${category}" type="button">
+        ${category}
+      </button>
+    `
+    )
+    .join("");
+}
+
+function renderProducts() {
+  const categories = getCategories();
+  if (!categories.includes(activeCategory)) {
+    activeCategory = "Toutes";
+  }
+
+  const visibleProducts =
+    activeCategory === "Toutes"
+      ? products
+      : products.filter((item) => item.category === activeCategory);
+
+  productsContainer.innerHTML = visibleProducts
+    .map(
+      (item, index) => `
+      <article class="card reveal" style="--stagger:${index}">
+        <img class="product-image" data-index="${products.indexOf(item)}" src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='${DEFAULT_PRODUCT_IMAGE}'" />
+        <div class="product-body">
+          <div class="product-head">
+            <h3>${item.name}</h3>
+            <p class="price">$${item.price}</p>
+          </div>
+          <p class="category">${item.category}</p>
+          <div class="product-actions">
+            <button class="buy" type="button">Add to Cart</button>
+            <button class="pay-now" data-index="${products.indexOf(item)}" type="button">Pay now</button>
+          </div>
+        </div>
+      </article>
+    `
+    )
+    .join("");
+
+  const currentView = document.querySelector(".view.active");
+  initRevealAnimations(currentView || document);
+}
+
+function setDashboardMessage(message, type = "") {
+  if (!dashboardProductMessage) return;
+  dashboardProductMessage.textContent = message;
+  dashboardProductMessage.classList.remove("error", "success");
+  if (type) dashboardProductMessage.classList.add(type);
+}
+
+function parseCommaList(value) {
+  return value
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function stopProductEdit() {
+  if (!productForm || !productEditIndex || !productSubmitBtn) return;
+  productForm.reset();
+  productEditIndex.value = "";
+  productSubmitBtn.textContent = "Add Product";
+}
+
+function startProductEdit(index) {
+  const product = products[index];
+  if (!product || !productForm || !productEditIndex || !productSubmitBtn) return;
+
+  productEditIndex.value = String(index);
+  productSubmitBtn.textContent = "Update Product";
+
+  productForm.elements.name.value = product.name || "";
+  productForm.elements.category.value = product.category || "";
+  productForm.elements.price.value = String(product.price ?? "");
+  productForm.elements.image.value = product.image || "";
+  productForm.elements.sizes.value = (product.sizes || []).join(", ");
+  productForm.elements.colors.value = (product.colors || []).join(", ");
+  productForm.elements.description.value = product.description || "";
+}
+
+function validateProductForm(formData) {
+  const name = String(formData.get("name") || "").trim();
+  const category = String(formData.get("category") || "").trim();
+  const image = String(formData.get("image") || "").trim();
+  const description = String(formData.get("description") || "").trim();
+  const price = Number(formData.get("price"));
+  const sizes = parseCommaList(String(formData.get("sizes") || ""));
+  const colors = parseCommaList(String(formData.get("colors") || ""));
+
+  if (!name || !category || !image || !description) {
+    return { ok: false, error: "All product fields are required." };
+  }
+  if (!Number.isFinite(price) || price < 0) {
+    return { ok: false, error: "Price must be a valid positive number." };
+  }
+  if (sizes.length === 0 || colors.length === 0) {
+    return { ok: false, error: "Please provide at least one size and one color." };
+  }
+
+  return {
+    ok: true,
+    data: {
+      name,
+      category,
+      image,
+      description,
+      price: Math.round(price * 100) / 100,
+      sizes,
+      colors
+    }
+  };
+}
+
+function renderDashboardProductsTable() {
+  if (!dashboardProductsTable) return;
+
+  if (products.length === 0) {
+    dashboardProductsTable.innerHTML = "<p>No products available.</p>";
+    return;
+  }
+
+  dashboardProductsTable.innerHTML = products
+    .map(
+      (product, index) => `
+      <article class="dashboard-product-item">
+        <div class="dashboard-product-main">
+          <h4>${product.name}</h4>
+          <p>${product.category} | $${product.price}</p>
+        </div>
+        <div class="dashboard-product-actions">
+          <button class="btn btn-ghost product-edit-btn" data-index="${index}" type="button">Edit</button>
+          <button class="btn danger-btn product-delete-btn" data-index="${index}" type="button">Delete</button>
+        </div>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function refreshProductUI() {
+  renderCategoryFilter();
+  renderProducts();
+  renderDashboard();
+  renderDashboardProductsTable();
+}
+
+function applyTheme(theme) {
+  document.body.setAttribute("data-theme", theme);
+  localStorage.setItem("okoue-theme", theme);
+}
+
+function openProductModal(product) {
+  modalImage.src = product.image || DEFAULT_PRODUCT_IMAGE;
+  modalImage.alt = product.name;
+  modalCategory.textContent = product.category;
+  modalTitle.textContent = product.name;
+  modalPrice.textContent = `$${product.price}`;
+  modalSizes.textContent = product.sizes.join(", ");
+  modalColors.textContent = product.colors.join(", ");
+  modalDescription.textContent = product.description;
+  if (modalPayNow) {
+    modalPayNow.dataset.index = String(products.indexOf(product));
+  }
+  productModal.classList.add("open");
+  productModal.setAttribute("aria-hidden", "false");
+}
+
+function closeProductModal() {
+  productModal.classList.remove("open");
+  productModal.setAttribute("aria-hidden", "true");
+}
+
+function updateHeroParallax() {
+  parallaxFrame = null;
+  const homeView = document.querySelector('.view[data-view="home"]');
+  if (!homeView || !homeView.classList.contains("active") || !heroSection || !heroCopy || !heroMedia) return;
+
+  const rect = heroSection.getBoundingClientRect();
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+  if (rect.bottom < 0 || rect.top > viewportHeight) return;
+
+  const progress = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - viewportHeight / 2) / viewportHeight));
+  heroCopy.style.transform = `translateY(${progress * -14}px)`;
+  heroMedia.style.transform = `translateY(${progress * 14}px)`;
+}
+
+function onParallaxScroll() {
+  if (parallaxFrame !== null) return;
+  parallaxFrame = window.requestAnimationFrame(updateHeroParallax);
+}
+
+function bumpCartAnimation(sourceButton) {
+  if (sourceButton) {
+    sourceButton.classList.remove("pop");
+    void sourceButton.offsetWidth;
+    sourceButton.classList.add("pop");
+  }
+
+  cartBtn.classList.remove("cart-bounce");
+  void cartBtn.offsetWidth;
+  cartBtn.classList.add("cart-bounce");
+}
+
+function requireAuthForPurchase() {
+  const user = getSessionUser();
+  if (user) return true;
+
+  if (loginMessage) {
+    setAuthMessage(loginMessage, "Veuillez creer un compte ou vous connecter avant d'acheter.", "error");
+  }
+  window.location.hash = "#/register";
+  return false;
+}
+
+function initRevealAnimations(root = document) {
+  const revealItems = root.querySelectorAll(".reveal:not(.show)");
+
+  if (!("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("show"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("show");
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.18 }
+  );
+
+  revealItems.forEach((item) => observer.observe(item));
+}
+
+function getUsers() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveUsers(users) {
+  localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+}
+
+function getSessionUser() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
+    return parsed && parsed.email ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function setSessionUser(user) {
+  localStorage.setItem(
+    SESSION_STORAGE_KEY,
+    JSON.stringify({
+      name: user.name,
+      email: user.email,
+      loginAt: new Date().toISOString()
+    })
+  );
+}
+
+function clearSessionUser() {
+  localStorage.removeItem(SESSION_STORAGE_KEY);
+}
+
+function setAuthMessage(element, message, type = "") {
+  if (!element) return;
+  element.textContent = message;
+  element.classList.remove("error", "success");
+  if (type) element.classList.add(type);
+}
+
+function updateAuthUI() {
+  const user = getSessionUser();
+  const loggedIn = Boolean(user);
+
+  guestOnlyLinks.forEach((link) => link.classList.toggle("is-hidden", loggedIn));
+  authOnlyLinks.forEach((link) => link.classList.toggle("is-hidden", !loggedIn));
+  if (logoutBtn) logoutBtn.classList.toggle("is-hidden", !loggedIn);
+  if (cartBtn) {
+    cartBtn.disabled = !loggedIn;
+    cartBtn.textContent = loggedIn ? `Cart (${cartCount})` : "Login to buy";
+    cartBtn.title = loggedIn ? "" : "Create account/login before purchase";
+  }
+
+  if (!loggedIn) return;
+  renderDashboard();
+}
+
+function renderDashboard() {
+  const user = getSessionUser();
+  if (!user) return;
+
+  if (dashboardWelcome) {
+    dashboardWelcome.textContent = `Bonjour ${user.name}, votre session est active.`;
+  }
+  if (dashboardEmail) {
+    dashboardEmail.textContent = user.email;
+  }
+  if (dashboardProductsCount) {
+    dashboardProductsCount.textContent = String(products.length);
+  }
+
+  const realCategories = getCategories().filter((category) => category !== "Toutes");
+  if (dashboardCategoriesCount) {
+    dashboardCategoriesCount.textContent = String(realCategories.length);
+  }
+
+  if (dashboardCategoriesList) {
+    dashboardCategoriesList.innerHTML = realCategories
+      .map((category) => `<li>${category}</li>`)
+      .join("");
+  }
+
+  renderDashboardProductsTable();
+}
+
+function getRouteFromHash() {
+  const hashPath = window.location.hash.replace(/^#\/?/, "");
+  return hashPath || "home";
+}
+
+function applyRoute() {
+  const requested = getRouteFromHash();
+  const validRoutes = ["home", "shop", "lookbook", "contact", "register", "login"];
+  const route = validRoutes.includes(requested) ? requested : "home";
+  const sessionUser = getSessionUser();
+
+  if (route !== requested) {
+    window.location.hash = "#/home";
+    return;
+  }
+
+  if ((route === "login" || route === "register") && sessionUser) {
+    window.location.hash = "#/home";
+    return;
+  }
+
+  const targetView = route === "shop" ? "home" : route;
+
+  views.forEach((view) => {
+    view.classList.toggle("active", view.dataset.view === targetView);
+  });
+
+  routeLinks.forEach((link) => {
+    link.classList.toggle("active-route", link.dataset.route === route);
+  });
+
+  const activeView = document.querySelector(".view.active");
+  if (activeView) initRevealAnimations(activeView);
+
+  if (route === "shop") {
+    const shopSection = document.getElementById("home-shop");
+    if (shopSection) {
+      shopSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+  }
+
+  updateHeroParallax();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+refreshProductUI();
+syncProductsFromServer();
+window.addEventListener("hashchange", applyRoute);
+window.addEventListener("scroll", onParallaxScroll, { passive: true });
+window.addEventListener("resize", onParallaxScroll);
+
+categoryFilter.addEventListener("click", (event) => {
+  const chip = event.target.closest(".category-chip");
+  if (!chip) return;
+  activeCategory = chip.dataset.category;
+  renderCategoryFilter();
+  renderProducts();
+});
+
+productsContainer.addEventListener("click", (event) => {
+  if (event.target.classList.contains("product-image")) {
+    const productIndex = Number(event.target.dataset.index);
+    const selectedProduct = products[productIndex];
+    if (selectedProduct) openProductModal(selectedProduct);
+    return;
+  }
+
+  if (event.target.classList.contains("pay-now")) {
+    const productIndex = Number(event.target.dataset.index);
+    const selectedProduct = products[productIndex];
+    redirectToPayment(selectedProduct);
+    return;
+  }
+
+  if (!event.target.classList.contains("buy")) return;
+  if (!requireAuthForPurchase()) return;
+  cartCount += 1;
+  cartBtn.textContent = `Cart (${cartCount})`;
+  bumpCartAnimation(event.target);
+});
+
+if (productForm) {
+  productForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(productForm);
+    const result = validateProductForm(formData);
+
+    if (!result.ok) {
+      setDashboardMessage(result.error, "error");
+      return;
+    }
+
+    const editIndex = Number(productEditIndex.value);
+    if (productEditIndex.value !== "" && Number.isInteger(editIndex) && products[editIndex]) {
+      products[editIndex] = result.data;
+      setDashboardMessage("Product updated successfully.", "success");
+    } else {
+      products.push(result.data);
+      setDashboardMessage("Product added successfully.", "success");
+    }
+
+    saveProducts();
+    stopProductEdit();
+    refreshProductUI();
+  });
+}
+
+if (productCancelBtn) {
+  productCancelBtn.addEventListener("click", () => {
+    stopProductEdit();
+    setDashboardMessage("");
+  });
+}
+
+if (dashboardProductsTable) {
+  dashboardProductsTable.addEventListener("click", (event) => {
+    const editBtn = event.target.closest(".product-edit-btn");
+    if (editBtn) {
+      const index = Number(editBtn.dataset.index);
+      startProductEdit(index);
+      setDashboardMessage(`Editing product #${index + 1}.`);
+      return;
+    }
+
+    const deleteBtn = event.target.closest(".product-delete-btn");
+    if (!deleteBtn) return;
+    const index = Number(deleteBtn.dataset.index);
+    const targetProduct = products[index];
+    if (!targetProduct) return;
+
+    const accepted = window.confirm(`Delete "${targetProduct.name}"?`);
+    if (!accepted) return;
+
+    products.splice(index, 1);
+    saveProducts();
+    stopProductEdit();
+    setDashboardMessage("Product deleted successfully.", "success");
+    refreshProductUI();
+  });
+}
+
+registerForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(registerForm);
+  const name = String(formData.get("name") || "").trim();
+  const email = String(formData.get("email") || "").trim().toLowerCase();
+  const password = String(formData.get("password") || "");
+
+  if (!name || !email || !password) {
+    setAuthMessage(registerMessage, "Veuillez remplir tous les champs.", "error");
+    return;
+  }
+
+  if (password.length < 4) {
+    setAuthMessage(registerMessage, "Mot de passe: 4 caracteres minimum.", "error");
+    return;
+  }
+
+  const users = getUsers();
+  const exists = users.some((item) => item.email === email);
+  if (exists) {
+    setAuthMessage(registerMessage, "Cet email existe deja.", "error");
+    return;
+  }
+
+  const newUser = {
+    id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    name,
+    email,
+    password,
+    createdAt: new Date().toISOString()
+  };
+
+  users.push(newUser);
+  saveUsers(users);
+  setSessionUser(newUser);
+  updateAuthUI();
+  setAuthMessage(registerMessage, "Compte cree. Redirection vers accueil...", "success");
+  registerForm.reset();
+  window.location.hash = "#/home";
+});
+
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(loginForm);
+  const email = String(formData.get("email") || "").trim().toLowerCase();
+  const password = String(formData.get("password") || "");
+  const users = getUsers();
+
+  const matched = users.find((item) => item.email === email && item.password === password);
+  if (!matched) {
+    setAuthMessage(loginMessage, "Identifiants invalides.", "error");
+    return;
+  }
+
+  setSessionUser(matched);
+  updateAuthUI();
+  setAuthMessage(loginMessage, "Connexion reussie. Redirection vers accueil...", "success");
+  loginForm.reset();
+  window.location.hash = "#/home";
+});
+
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => {
+    clearSessionUser();
+    updateAuthUI();
+    setAuthMessage(loginMessage, "");
+    setAuthMessage(registerMessage, "");
+    window.location.hash = "#/home";
+  });
+}
+
+const savedTheme = localStorage.getItem("okoue-theme");
+if (savedTheme) {
+  themeSelect.value = savedTheme;
+  applyTheme(savedTheme);
+}
+
+themeSelect.addEventListener("change", (event) => {
+  applyTheme(event.target.value);
+});
+
+chatFloat.addEventListener("click", () => {
+  chatPanel.classList.toggle("open");
+});
+
+modalAddToCart.addEventListener("click", () => {
+  if (!requireAuthForPurchase()) return;
+  cartCount += 1;
+  cartBtn.textContent = `Cart (${cartCount})`;
+  bumpCartAnimation(modalAddToCart);
+});
+
+if (modalPayNow) {
+  modalPayNow.addEventListener("click", () => {
+    const productIndex = Number(modalPayNow.dataset.index);
+    const selectedProduct = products[productIndex];
+    redirectToPayment(selectedProduct);
+  });
+}
+
+modalClose.addEventListener("click", closeProductModal);
+modalBackdrop.addEventListener("click", closeProductModal);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && productModal.classList.contains("open")) {
+    closeProductModal();
+  }
+});
+
+if (!window.location.hash) {
+  updateAuthUI();
+  window.location.hash = "#/home";
+} else {
+  updateAuthUI();
+  applyRoute();
+}
+  </script>
+</body>
+</html>
